@@ -44,8 +44,17 @@ Or, if you already have Node on your PATH, run `npm run dev` as usual.
 
 Checkout route: `POST /api/stripe/checkout` (requires login).
 
+## MLS vendor path (integrations)
+
+1. Sign in and open **`/settings/integrations`**.
+2. Save a **vendor profile** (MLS Grid, Bridge, Trestle, Spark, etc.) — this stores onboarding metadata only, **not** API secrets.
+3. Optional JSON checklist: **`GET /api/mls/preflight`**
+4. When your broker has vendor credentials, add them to **environment variables** (see `.env.example` placeholders), never to the database.
+
+Listings can optionally **link** to a saved vendor profile on **`/listings/new`** so future RESO field mapping knows which market rules apply.
+
 ## Notes
 
 - Auth is email + password (JWT sessions) for MVP speed.
 - Draft generation is intentionally conservative: lots of `UNKNOWN_NEEDS_SELLER` style prompts on disclosures.
-- MLS submission is **not** automated here; this repo focuses on drafting + approval workflow.
+- Live MLS **write** via vendor APIs is the next engineering phase after field mapping + credentials.

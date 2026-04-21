@@ -35,11 +35,11 @@ export function SubscribeButton() {
         type="button"
         onClick={onClick}
         disabled={pending}
-        className="rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-ink hover:border-slate-300 disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn-secondary px-7 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? "Starting checkout…" : "Subscribe ($99/mo)"}
       </button>
-      {message ? <p className="text-xs text-rose-700">{message}</p> : null}
+      {message ? <p className="text-sm text-rose-800">{message}</p> : null}
     </div>
   );
 }

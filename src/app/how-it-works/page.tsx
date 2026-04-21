@@ -7,110 +7,118 @@ export const metadata: Metadata = {
 
 export default function HowItWorksPage() {
   return (
-    <div className="space-y-10">
-      <div>
-        <p className="text-sm font-semibold uppercase tracking-wide text-accent">Product truth</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink">
-          How we get to “it actually fills the MLS”
+    <div className="space-y-12">
+      <div className="mx-auto max-w-3xl">
+        <p className="text-sm font-semibold uppercase tracking-[0.12em] text-accent">Straight answers</p>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">
+          How FillMyMLS becomes real MLS entry
         </h1>
-        <p className="mt-3 max-w-2xl text-slate-600">
-          Today’s app is the <span className="font-medium text-ink">draft + approve</span> layer.
-          Turning that into live MLS fields requires one of the paths below. The fastest, most
-          defensible route is almost never “a bot logs into the MLS website for you” without
-          explicit vendor approval.
+        <p className="mt-4 text-lead text-slate-600">
+          If you have been comparing tools that use{" "}
+          <span className="font-medium text-ink">photo intelligence</span>,{" "}
+          <span className="font-medium text-ink">single-workspace listing flows</span>, or{" "}
+          <span className="font-medium text-ink">multi-MLS publishing</span>, this page explains
+          what we are building toward — and what is already live today.
         </p>
       </div>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-        <h2 className="text-xl font-semibold text-ink">What you have right now</h2>
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-700">
-          <li>Structured intake → MLS-style field package (JSON) + disclosure scaffold.</li>
+      <section className="card border-accent/25 bg-accentSoft/40 p-8 shadow-soft">
+        <h2 className="text-2xl font-semibold text-ink">The short version</h2>
+        <ul className="mt-5 space-y-4 text-lead text-slate-800">
           <li>
-            You (or your listing coordinator) edit, approve, and then paste or enter into the MLS UI
-            manually.
+            <span className="font-semibold text-ink">Today:</span> FillMyMLS helps you create{" "}
+            <span className="font-medium">drafts you approve</span> — structured MLS field notes and a
+            careful disclosure scaffold.
           </li>
           <li>
-            That is intentionally boring: it is the safe foundation for mapping into real MLS
-            systems next.
+            <span className="font-semibold text-ink">Next:</span> connect those drafts to your market
+            through <span className="font-medium">approved MLS vendor tools</span> (the same direction
+            the industry is moving).
+          </li>
+          <li>
+            <span className="font-semibold text-ink">What we avoid:</span> silently driving your MLS
+            login without permission — that breaks trust with MLSs and creates liability.
           </li>
         </ul>
       </section>
 
-      <section className="rounded-3xl border border-emerald-200 bg-emerald-50/60 p-8">
-        <h2 className="text-xl font-semibold text-ink">Path A (recommended): MLS vendor APIs</h2>
-        <p className="mt-3 text-slate-700">
-          Most serious listing automation goes through <span className="font-medium">approved</span>{" "}
-          data access: RESO-style Web APIs, MLS Grid, Bridge, Trestle, Spark, Rapattoni, etc. Your
-          broker signs data agreements; you map your normalized listing model into that MLS’s field
-          dictionary and validation rules.
+      <section className="card">
+        <h2 className="text-2xl font-semibold text-ink">What you have right now</h2>
+        <ul className="mt-5 list-disc space-y-3 pl-6 text-base leading-relaxed text-slate-700">
+          <li>Structured intake turns into an MLS-style field package (shown as JSON for now).</li>
+          <li>
+            You (or your coordinator) review, edit, and approve before anything is treated as final.
+          </li>
+          <li>
+            This “boring first step” is what makes later automation accurate — garbage in, garbage out.
+          </li>
+        </ul>
+      </section>
+
+      <section className="card border-emerald-200 bg-emerald-50/50">
+        <h2 className="text-2xl font-semibold text-ink">Path A (recommended): MLS vendor APIs</h2>
+        <p className="mt-4 text-base leading-relaxed text-slate-800">
+          The scalable approach is <span className="font-semibold">approved data access</span> (RESO-style
+          Web APIs, MLS Grid, Bridge, Trestle, Spark, Rapattoni — depending on your market). Your
+          broker signs agreements; we map your normalized listing model into that MLS’s dictionary and
+          validation rules.
         </p>
-        <p className="mt-3 text-slate-700">
-          This is how products like listing syndication and enterprise MLS tooling ship at scale. It
-          is also what MLS leadership is most open to funding as a member benefit.
+        <p className="mt-4 text-base leading-relaxed text-slate-800">
+          This is the same family of integrations behind modern listing operations software — built to
+          be stable when websites change.
         </p>
-        <p className="mt-4 text-sm font-medium text-emerald-950">
-          Practical next step: pick one MLS (for example, your local board) and run a 60-day pilot
-          with their tech team plus one large team as design partner.
+        <p className="mt-5 text-base font-semibold text-emerald-950">
+          Practical pilot: one MLS + one large team + a 60-day rollout plan.
         </p>
       </section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-        <h2 className="text-xl font-semibold text-ink">Path B: Assisted browser entry (human-in-the-loop)</h2>
-        <p className="mt-3 text-slate-700">
-          A Chrome extension can suggest values on the MLS page, pre-check boxes when confidence is
-          high, and pause for confirmation when it is not. That is very different from a fully
-          autonomous agent driving your MLS login.
+      <section className="card">
+        <h2 className="text-2xl font-semibold text-ink">Path B: Assisted browser entry</h2>
+        <p className="mt-4 text-base leading-relaxed text-slate-700">
+          A browser assistant can suggest values while you stay in control — similar to how agents
+          already use “smart” tools, but designed with{" "}
+          <span className="font-semibold text-ink">audit trails</span> and{" "}
+          <span className="font-semibold text-ink">clear confirmations</span>.
         </p>
-        <p className="mt-3 text-slate-700">
-          Many MLS terms restrict unattended automation and scraping. If you pursue Path B, plan on
-          written permission from the MLS or vendor, and design everything as{" "}
-          <span className="font-medium">assisted typing with audit logs</span>, not silent autopilot.
-        </p>
-      </section>
-
-      <section className="rounded-3xl border border-amber-200 bg-amber-50/70 p-8">
-        <h2 className="text-xl font-semibold text-ink">Path C: Full “AI controls the browser”</h2>
-        <p className="mt-3 text-slate-800">
-          Technically possible with computer-use models, but it is fragile (UI changes break flows),
-          slow, and legally sensitive. Treat it as a research demo unless you have MLS counsel and
-          explicit authorization.
+        <p className="mt-4 text-base leading-relaxed text-slate-700">
+          If we ship this, it should be with MLS awareness — not a surprise autopilot.
         </p>
       </section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-        <h2 className="text-xl font-semibold text-ink">A realistic build order</h2>
-        <ol className="mt-4 list-decimal space-y-3 pl-5 text-slate-700">
+      <section className="card border-amber-200 bg-amber-50/80">
+        <h2 className="text-2xl font-semibold text-ink">Path C: Full autonomous browser control</h2>
+        <p className="mt-4 text-base leading-relaxed text-slate-900">
+          Possible as a demo — but fragile and sensitive. Not the first version we would ask an MLS to
+          endorse.
+        </p>
+      </section>
+
+      <section className="card-quiet">
+        <h2 className="text-2xl font-semibold text-ink">A realistic build order</h2>
+        <ol className="mt-5 list-decimal space-y-4 pl-6 text-base leading-relaxed text-slate-700">
           <li>
-            <span className="font-medium text-ink">Normalize data</span> — one internal listing model
-            (what your app already stores as JSON) with versioning per market.
+            <span className="font-semibold text-ink">One clean listing model</span> inside FillMyMLS
+            (your drafts already live here).
           </li>
           <li>
-            <span className="font-medium text-ink">Field mapping</span> — map that model to a target
-            MLS dictionary for one pilot market.
+            <span className="font-semibold text-ink">Field mapping</span> for one pilot MLS.
           </li>
           <li>
-            <span className="font-medium text-ink">Validation</span> — MLS rules (required fields,
-            mutual exclusives, max selections) before submit.
+            <span className="font-semibold text-ink">Validation</span> (required fields, conflicts, max
+            counts).
           </li>
           <li>
-            <span className="font-medium text-ink">Submit</span> — via vendor-approved API or
-            human-confirmed assisted entry.
+            <span className="font-semibold text-ink">Submit</span> through an approved integration path.
           </li>
         </ol>
       </section>
 
       <div className="flex flex-wrap gap-3">
-        <Link
-          href="/listings/new"
-          className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-600"
-        >
-          Create a listing intake
+        <Link href="/listings/new" className="btn-primary px-8">
+          Start a listing intake
         </Link>
-        <Link
-          href="/pricing"
-          className="rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-ink hover:border-slate-300"
-        >
-          Pricing
+        <Link href="/pricing" className="btn-secondary px-8">
+          View pricing
         </Link>
       </div>
     </div>

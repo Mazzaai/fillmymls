@@ -1,53 +1,70 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
+
+function CheckItem({ children }: { children: ReactNode }) {
+  return (
+    <li className="flex gap-3 text-base leading-relaxed text-slate-700">
+      <span
+        className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-800"
+        aria-hidden
+      >
+        ✓
+      </span>
+      <span>{children}</span>
+    </li>
+  );
+}
 
 export default function PricingPage() {
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-ink">Pricing</h1>
-        <p className="mt-2 max-w-2xl text-slate-600">
-          Solo plan is intentionally simple: one subscription, unlimited listing drafts while you
-          iterate toward MLS partnerships and vendor APIs.
+    <div className="space-y-12">
+      <div className="mx-auto max-w-2xl text-center">
+        <h1 className="text-4xl font-semibold tracking-tight text-ink">Simple pricing</h1>
+        <p className="mt-4 text-lead text-slate-600">
+          One solo plan with unlimited drafts. No confusing tiers. Cancel any time (once billing is
+          connected).
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-          <p className="text-sm font-semibold text-accent">Solo</p>
-          <div className="mt-3 flex items-baseline gap-2">
-            <p className="text-4xl font-semibold text-ink">$99</p>
-            <p className="text-slate-600">/ month</p>
+      <div className="grid gap-8 lg:grid-cols-2">
+        <div className="card border-accent/20 shadow-lift">
+          <p className="text-sm font-semibold uppercase tracking-wide text-accent">Most agents start here</p>
+          <div className="mt-4 flex items-baseline gap-2">
+            <p className="text-5xl font-semibold text-ink">$99</p>
+            <p className="text-lg text-slate-600">/ month</p>
           </div>
-          <ul className="mt-6 space-y-3 text-sm text-slate-700">
-            <li>Unlimited listing draft runs</li>
-            <li>MLS-style field package editor (JSON-backed for MVP)</li>
-            <li>Disclosure draft scaffold with seller-review prompts</li>
-            <li>Email support</li>
+          <p className="mt-3 text-base text-slate-600">Everything you need to draft listings faster — without losing control.</p>
+
+          <ul className="mt-8 space-y-4">
+            <CheckItem>Unlimited listing draft runs</CheckItem>
+            <CheckItem>Large-type intake forms (easy on the eyes)</CheckItem>
+            <CheckItem>MLS-style field package editor (review-friendly)</CheckItem>
+            <CheckItem>Disclosure scaffold with seller-review prompts</CheckItem>
+            <CheckItem>Email support</CheckItem>
           </ul>
-          <div className="mt-8 space-y-3">
-            <Link
-              href="/register"
-              className="inline-flex w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white hover:bg-blue-600"
-            >
-              Get started
+
+          <div className="mt-10 space-y-4">
+            <Link href="/register" className="btn-primary w-full px-8 sm:w-auto">
+              Create account
             </Link>
-            <p className="text-xs text-slate-500">
-              Stripe checkout is wired behind environment variables. Until then, accounts still
-              work for product development.
+            <p className="text-sm text-slate-500">
+              Stripe checkout activates when your developer adds Stripe keys. Until then, accounts
+              still work for testing.
             </p>
           </div>
         </div>
 
-        <div className="rounded-3xl border border-dashed border-slate-300 bg-white/60 p-8">
-          <p className="text-sm font-semibold text-slate-700">Teams / brokerages</p>
-          <h2 className="mt-2 text-2xl font-semibold text-ink">Custom</h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            SSO, audit logs, coordinator seats, MLS-specific field maps, and brokerage compliance
-            review queues.
+        <div className="card-quiet flex flex-col justify-center border-dashed">
+          <p className="text-sm font-semibold uppercase tracking-wide text-slate-600">Teams & brokerages</p>
+          <h2 className="mt-2 text-3xl font-semibold text-ink">Custom rollout</h2>
+          <p className="mt-4 text-base leading-relaxed text-slate-600">
+            Coordinator seats, MLS-specific field maps, training webinars for your agents, and
+            compliance review queues — priced after we understand your market.
           </p>
-          <p className="mt-6 text-sm text-slate-600">
-            Email <span className="font-medium text-ink">hello@fillmymls.com</span> when you are ready
-            (update this to your real inbox).
+          <p className="mt-6 text-base text-slate-600">
+            Email{" "}
+            <span className="font-semibold text-ink">hello@fillmymls.com</span> (replace with your real
+            inbox).
           </p>
         </div>
       </div>

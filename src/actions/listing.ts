@@ -38,9 +38,19 @@ export async function createListing(formData: FormData) {
 
   const intake = parseIntakeFromFormData(formData);
 
+  const mlsConnRaw = String(formData.get("mlsConnectionId") ?? "").trim();
+  let mlsConnectionId: string | null = null;
+  if (mlsConnRaw) {
+    const ok = await prisma.mlsConnection.findFirst({
+      where: { id: mlsConnRaw, userId },
+    });
+    if (ok) mlsConnectionId = ok.id;
+  }
+
   const listing = await prisma.listing.create({
     data: {
       userId,
+      mlsConnectionId,
       street,
       city,
       state,

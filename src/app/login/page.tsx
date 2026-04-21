@@ -7,8 +7,8 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-md rounded-3xl border border-slate-200 bg-white p-8 text-sm text-slate-600 shadow-sm">
-          Loading…
+        <div className="card mx-auto max-w-md text-center text-base text-slate-600">
+          Loading sign-in…
         </div>
       }
     >

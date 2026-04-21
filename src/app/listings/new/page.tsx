@@ -1,72 +1,97 @@
 import Link from "next/link";
+import { getServerSession } from "next-auth";
+import { redirect } from "next/navigation";
 import { createListing } from "@/actions/listing";
+import { authOptions } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { vendorLabel } from "@/lib/mls-vendors";
 
 export const dynamic = "force-dynamic";
 
-export default function NewListingPage({
+export default async function NewListingPage({
   searchParams,
 }: {
   searchParams?: { error?: string };
 }) {
+  const session = await getServerSession(authOptions);
+  if (!session?.user?.id) redirect("/login");
+
+  const connections = await prisma.mlsConnection.findMany({
+    where: { userId: session.user.id },
+    orderBy: { updatedAt: "desc" },
+  });
+
   const error = searchParams?.error;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-ink">New listing intake</h1>
-        <p className="mt-2 max-w-2xl text-slate-600">
+        <h1 className="text-4xl font-semibold tracking-tight text-ink">New listing intake</h1>
+        <p className="mt-3 max-w-2xl text-lead text-slate-600">
           This is the structured layer that later maps into your MLS vendor picklists. Start with
           what you already know from tax records, prior MLS history, and a quick pass through photos.
         </p>
       </div>
 
       {error === "address" ? (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-base text-rose-900">
           Street, city, state, and ZIP are required.
         </div>
       ) : null}
 
       <form action={createListing} className="space-y-10">
-        <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-          <h2 className="text-lg font-semibold text-ink">Address</h2>
+        <section className="card">
+          <h2 className="text-2xl font-semibold text-ink">MLS vendor target</h2>
+          <p className="mt-3 text-base text-slate-600">
+            When your MLS integration is live, this tells FillMyMLS which market rules and field map
+            apply. Optional for now.
+          </p>
+          {connections.length > 0 ? (
+            <label className="mt-6 label-easy">
+              Link to your saved vendor profile
+              <select name="mlsConnectionId" className="input-easy" defaultValue="">
+                <option value="">Not linked yet</option>
+                {connections.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.label} — {vendorLabel(c.vendor)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : (
+            <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-slate-50/80 px-5 py-4 text-base text-slate-700">
+              <span className="font-semibold text-ink">No vendor profile saved.</span> Add one under{" "}
+              <Link className="font-semibold text-accent underline-offset-4 hover:underline" href="/settings/integrations">
+                Integrations
+              </Link>{" "}
+              so we know which Web API path you are pursuing.
+            </div>
+          )}
+        </section>
+
+        <section className="card">
+          <h2 className="text-2xl font-semibold text-ink">Address</h2>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <label className="md:col-span-2 block text-sm font-medium text-ink">
+            <label className="md:col-span-2 label-easy">
               Street
-              <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
-                name="street"
-                required
-              />
+              <input className="input-easy" name="street" required />
             </label>
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               City
-              <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
-                name="city"
-                required
-              />
+              <input className="input-easy" name="city" required />
             </label>
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               State
-              <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
-                name="state"
-                defaultValue="NV"
-                required
-              />
+              <input className="input-easy" name="state" defaultValue="NV" required />
             </label>
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               ZIP
-              <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
-                name="zip"
-                required
-              />
+              <input className="input-easy" name="zip" required />
             </label>
-            <label className="md:col-span-2 block text-sm font-medium text-ink">
+            <label className="md:col-span-2 label-easy">
               Notes for coordinator (optional)
               <textarea
-                className="mt-1 min-h-[90px] w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy min-h-[110px]"
                 name="intakeNotes"
                 placeholder="Access info, HOA quirks, tenant-occupied, etc."
               />
@@ -74,58 +99,58 @@ export default function NewListingPage({
           </div>
         </section>
 
-        <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-          <h2 className="text-lg font-semibold text-ink">Core facts</h2>
-          <p className="mt-2 text-sm text-slate-600">
+        <section className="card">
+          <h2 className="text-2xl font-semibold text-ink">Core facts</h2>
+          <p className="mt-3 text-base text-slate-600">
             These fields drive the first draft. Leave blanks where you are unsure — the disclosure
             side will mark unknowns for seller review.
           </p>
 
           <div className="mt-6 grid gap-4 md:grid-cols-3">
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               Beds
               <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy"
                 name="bedrooms"
                 inputMode="decimal"
               />
             </label>
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               Baths
               <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy"
                 name="bathrooms"
                 inputMode="decimal"
               />
             </label>
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               Living area (sqft)
               <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy"
                 name="squareFeet"
                 inputMode="numeric"
               />
             </label>
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               Year built
               <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy"
                 name="yearBuilt"
                 inputMode="numeric"
               />
             </label>
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               Stories
               <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy"
                 name="stories"
                 inputMode="numeric"
               />
             </label>
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               Garage spaces
               <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy"
                 name="garageSpaces"
                 inputMode="numeric"
               />
@@ -133,18 +158,18 @@ export default function NewListingPage({
           </div>
 
           <div className="mt-6 grid gap-4 md:grid-cols-3">
-            <label className="flex items-center gap-2 text-sm font-medium text-ink">
-              <input type="checkbox" name="pool" value="true" className="h-4 w-4 rounded border-slate-300" />
+            <label className="flex min-h-[44px] cursor-pointer items-center gap-3 text-base font-medium text-ink">
+              <input type="checkbox" name="pool" value="true" className="h-5 w-5 rounded border-slate-300 text-accent focus:ring-accent" />
               Pool
             </label>
-            <label className="flex items-center gap-2 text-sm font-medium text-ink">
-              <input type="checkbox" name="spa" value="true" className="h-4 w-4 rounded border-slate-300" />
+            <label className="flex min-h-[44px] cursor-pointer items-center gap-3 text-base font-medium text-ink">
+              <input type="checkbox" name="spa" value="true" className="h-5 w-5 rounded border-slate-300 text-accent focus:ring-accent" />
               Spa
             </label>
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               Solar
               <select
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy"
                 name="solarPanels"
                 defaultValue="unknown"
               >
@@ -158,34 +183,34 @@ export default function NewListingPage({
           </div>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               Cooling (free text)
               <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy"
                 name="cooling"
                 placeholder="Central, Refrigerated Air, etc."
               />
             </label>
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               Heating (free text)
               <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy"
                 name="heating"
                 placeholder="Central, Heat Pump, etc."
               />
             </label>
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               Water source (free text)
               <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy"
                 name="waterSource"
                 placeholder="Municipal, Domestic Well, etc."
               />
             </label>
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               Sewer / wastewater (free text)
               <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy"
                 name="sewer"
                 placeholder="Public, Septic, etc."
               />
@@ -193,48 +218,48 @@ export default function NewListingPage({
           </div>
         </section>
 
-        <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-          <h2 className="text-lg font-semibold text-ink">Feature hints (comma-separated)</h2>
-          <p className="mt-2 text-sm text-slate-600">
+        <section className="card">
+          <h2 className="text-2xl font-semibold text-ink">Feature hints (comma-separated)</h2>
+          <p className="mt-3 text-base text-slate-600">
             MVP uses simple comma lists. Later this becomes picklist mapping per MLS.
           </p>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               Laundry locations
               <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy"
                 name="laundryLocations"
                 placeholder="1st Floor, Closet, Garage"
               />
             </label>
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               Flooring
               <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy"
                 name="flooring"
                 placeholder="Tile, Carpet, LVP"
               />
             </label>
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               Exterior features
               <input
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy"
                 name="exteriorFeatures"
                 placeholder="Covered Patio, Balcony"
               />
             </label>
-            <label className="block text-sm font-medium text-ink">
+            <label className="label-easy">
               Interior highlights (free text)
               <textarea
-                className="mt-1 min-h-[90px] w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy min-h-[110px]"
                 name="interiorHighlights"
                 placeholder="Granite counters, island kitchen, soft-close cabinets…"
               />
             </label>
-            <label className="md:col-span-2 block text-sm font-medium text-ink">
+            <label className="md:col-span-2 label-easy">
               Photo notes (optional)
               <textarea
-                className="mt-1 min-h-[90px] w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-accent focus:ring-2"
+                className="input-easy min-h-[110px]"
                 name="photoNotes"
                 placeholder="What you visually confirmed from photos (not guesses)."
               />
@@ -242,14 +267,11 @@ export default function NewListingPage({
           </div>
         </section>
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link href="/dashboard" className="text-sm font-semibold text-slate-700 hover:text-ink">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <Link href="/dashboard" className="btn-secondary px-6">
             Cancel
           </Link>
-          <button
-            type="submit"
-            className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-600"
-          >
+          <button type="submit" className="btn-primary px-10">
             Save intake
           </button>
         </div>
