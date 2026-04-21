@@ -51,6 +51,15 @@ export default async function DashboardPage({
         </div>
       ) : null}
 
+      <div className="rounded-3xl border border-slate-200 bg-white px-6 py-4 text-sm text-slate-700 shadow-sm">
+        <span className="font-semibold text-ink">What this app does today:</span> drafts + approval.
+        Read{" "}
+        <Link className="font-semibold text-accent hover:underline" href="/how-it-works">
+          how real MLS fill-in works
+        </Link>{" "}
+        (APIs vs assisted browser vs autopilot).
+      </div>
+
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight text-ink">Dashboard</h1>

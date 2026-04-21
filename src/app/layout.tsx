@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   title: "FillMyMLS — Listing input on autopilot",
   description:
     "Draft MLS fields and disclosures from property facts and photos. You review and approve before anything is submitted.",
+  icons: {
+    icon: "/brand-mark.png",
+    apple: "/brand-mark.png",
+  },
 };
 
 export default function RootLayout({

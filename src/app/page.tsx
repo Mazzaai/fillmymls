@@ -23,6 +23,12 @@ export default function HomePage() {
             Create account
           </Link>
           <Link
+            href="/how-it-works"
+            className="rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-ink hover:border-slate-300"
+          >
+            How filling works
+          </Link>
+          <Link
             href="/pricing"
             className="rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-ink hover:border-slate-300"
           >
