@@ -11,6 +11,7 @@ Draft-heavy MLS field packages and disclosure questionnaires from structured int
 ```bash
 cd fillmymls-studio
 cp .env.example .env
+# Set DATABASE_URL to Postgres (e.g. free tier from https://neon.tech — copy the connection string)
 # Set NEXTAUTH_SECRET to a long random string, e.g. openssl rand -base64 32
 npm install
 npx prisma db push
