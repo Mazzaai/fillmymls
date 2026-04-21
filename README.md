@@ -53,6 +53,14 @@ Checkout route: `POST /api/stripe/checkout` (requires login).
 
 Listings can optionally **link** to a saved vendor profile on **`/listings/new`** so future RESO field mapping knows which market rules apply.
 
+## Browser extension (pilot)
+
+1. Create an API key under **`/settings/extension`**.
+2. Load the unpacked extension from **`extensions/fillmymls-assistant`** (see that folder’s README).
+3. Test on **`/extension/mock-mls`** — applies drafts to labeled fields via the Extension API.
+
+API contract: **`docs/extension-api.md`**.
+
 ## Notes
 
 - Auth is email + password (JWT sessions) for MVP speed.

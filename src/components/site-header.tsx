@@ -48,6 +48,12 @@ export function SiteHeader() {
               </Link>
               <Link
                 className="min-h-[44px] min-w-[44px] px-1 py-2 hover:text-ink sm:min-w-0"
+                href="/settings/extension"
+              >
+                Extension
+              </Link>
+              <Link
+                className="min-h-[44px] min-w-[44px] px-1 py-2 hover:text-ink sm:min-w-0"
                 href="/settings/integrations"
               >
                 Integrations
