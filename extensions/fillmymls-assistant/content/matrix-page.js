@@ -4,6 +4,15 @@
  */
 (function () {
   if (window.__fmmMatrixAssistantMounted) return;
+
+  var path = location.pathname || "";
+  var href = location.href || "";
+  var isListingInput =
+    /\/Matrix\/Input\//i.test(path) || /PopulateInputForm/i.test(href);
+  if (!isListingInput) {
+    return;
+  }
+
   window.__fmmMatrixAssistantMounted = true;
 
   var FMM = window.__FMM;
