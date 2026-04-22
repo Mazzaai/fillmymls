@@ -47,7 +47,7 @@ Any valid **`document.querySelector`** CSS selector. On Matrix, use DevTools →
 
 ## What we need from you (when you have Matrix access)
 
-1. **Exact hostname(s)** for listing add/edit (e.g. `matrix.example.com`) — we add them to `manifest.json` → `content_scripts.matches`.
+1. **Exact hostname(s)** for listing add/edit — e.g. LVR area uses **`las.mlsmatrix.com`** (see address bar on Add Listing). We add them to `manifest.json` → `content_scripts.matches`.
 2. **One saved mapping file** (copy `matrix-template.json`) with **real selectors** from your MLS screens.
 3. **Broker / MLS OK** to use an assistive browser tool (your responsibility).
 

@@ -1,0 +1,6 @@
+{
+  "id": "matrix-las-v1",
+  "name": "LAS MLS Matrix — PopulateInputForm (LVR area)",
+  "description": "Add fields by inspecting https://las.mlsmatrix.com/.../PopulateInputForm.aspx — for each control, add { \"draftPath\", \"selector\" }. Start with address + beds/baths. Empty fields = apply is a no-op until you add mappings.",
+  "fields": []
+}

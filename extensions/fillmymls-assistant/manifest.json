@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "FillMyMLS Assistant",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Apply FillMyMLS drafts to listing forms using JSON field mappings (mock + future Matrix).",
   "permissions": ["storage"],
   "host_permissions": ["http://localhost:3000/*", "http://127.0.0.1:3000/*", "https://*/*"],
@@ -18,6 +18,11 @@
         "http://127.0.0.1:3000/extension/mock-mls*"
       ],
       "js": ["content/mapping-core.js", "content/mock-page.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://las.mlsmatrix.com/*"],
+      "js": ["content/mapping-core.js", "content/matrix-page.js"],
       "run_at": "document_idle"
     }
   ]
