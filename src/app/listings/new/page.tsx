@@ -31,6 +31,12 @@ export default async function NewListingPage({
           This is the structured layer that later maps into your MLS vendor picklists. Start with
           what you already know from tax records, prior MLS history, and a quick pass through photos.
         </p>
+        <div className="mt-6 max-w-2xl rounded-2xl border border-accent/25 bg-accentSoft/50 px-5 py-4 text-base text-slate-800">
+          <span className="font-semibold text-ink">What happens next:</span> fill in what you can,
+          then click <span className="font-semibold text-ink">Save intake &amp; continue</span> at
+          the bottom. The <strong>next</strong> page is where you&apos;ll find{" "}
+          <strong>Generate / refresh drafts</strong> — it isn&apos;t on this screen yet.
+        </div>
       </div>
 
       {error === "address" ? (
@@ -272,7 +278,7 @@ export default async function NewListingPage({
             Cancel
           </Link>
           <button type="submit" className="btn-primary px-10">
-            Save intake
+            Save intake &amp; continue
           </button>
         </div>
       </form>
