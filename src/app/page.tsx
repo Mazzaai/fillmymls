@@ -10,13 +10,6 @@ import {
 export default function HomePage() {
   return (
     <div className="space-y-16 sm:space-y-20">
-      <p
-        className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-center text-sm font-semibold text-emerald-900"
-        data-deploy-check="fillmymls-root"
-      >
-        Deploy check: FillMyMLS home. If you only see the black Next.js starter, this deployment is
-        not using the Mazzaai/fillmymls repo.
-      </p>
       <section className="relative overflow-hidden rounded-[2rem] border border-slate-200/90 bg-gradient-to-b from-white to-slate-50/90 p-8 shadow-lift sm:p-12">
         <div className="relative max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-[0.12em] text-accent">
