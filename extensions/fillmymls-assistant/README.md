@@ -19,5 +19,12 @@ Minimal Manifest V3 extension that opens a sidebar on the **mock MLS page** bund
 ## Files
 
 - `manifest.json` — MV3 manifest, content script only on the mock route for now.
-- `content/mock-page.js` — Injects the sidebar and calls the Extension API.
+- `content/mapping-core.js` — Resolves `draftPath` values and applies them to DOM nodes from a mapping file.
+- `content/mock-page.js` — Sidebar UI + loads `mappings/mock-mls-v1.json` and applies your draft.
+- `mappings/mock-mls-v1.json` — Works with `/extension/mock-mls` (`data-fmm-path` fields).
+- `mappings/matrix-template.json` — Copy and fill selectors for real Matrix pages (see `docs/matrix-extension-mapping.md`).
 - `background.js` — Placeholder for future use.
+
+## Mapping-driven fill
+
+After **Apply draft (mapping)**, the status line reports **filled** vs **skipped** (selectors not found on the page). For Matrix, build a new JSON file from the template and add a `content_scripts` entry + `matches` for your MLS hostname when allowed.

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "FillMyMLS Assistant",
-  "version": "0.1.0",
-  "description": "Load FillMyMLS drafts next to an MLS listing form (pilot / mock page).",
+  "version": "0.2.0",
+  "description": "Apply FillMyMLS drafts to listing forms using JSON field mappings (mock + future Matrix).",
   "permissions": ["storage"],
   "host_permissions": ["http://localhost:3000/*", "http://127.0.0.1:3000/*", "https://*/*"],
   "background": {
@@ -17,7 +17,7 @@
         "http://localhost:3000/extension/mock-mls*",
         "http://127.0.0.1:3000/extension/mock-mls*"
       ],
-      "js": ["content/mock-page.js"],
+      "js": ["content/mapping-core.js", "content/mock-page.js"],
       "run_at": "document_idle"
     }
   ]

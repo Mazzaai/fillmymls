@@ -1,0 +1,36 @@
+{
+  "id": "matrix-REPLACE-WITH-YOUR-MLS",
+  "name": "Matrix listing form (template — fill selectors after broker/MLS approval)",
+  "description": "Duplicate this file, rename it (e.g. matrix-lvr-v1.json), replace host in manifest content_scripts, and set each selector from DevTools on a real listing-edit page. Never commit secrets.",
+  "fields": [
+    {
+      "draftPath": "address.street",
+      "selector": "#REPLACE_STREET_INPUT_ID_OR_CSS",
+      "notes": "Inspect Matrix → listing add/edit → copy stable selector for street line 1"
+    },
+    {
+      "draftPath": "address.city",
+      "selector": "#REPLACE_CITY"
+    },
+    {
+      "draftPath": "address.state",
+      "selector": "#REPLACE_STATE"
+    },
+    {
+      "draftPath": "address.zip",
+      "selector": "#REPLACE_ZIP"
+    },
+    {
+      "draftPath": "property.beds",
+      "selector": "#REPLACE_BEDS"
+    },
+    {
+      "draftPath": "property.baths",
+      "selector": "#REPLACE_BATHS"
+    },
+    {
+      "draftPath": "remarks.publicRemarksSuggestion",
+      "selector": "#REPLACE_PUBLIC_REMARKS"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "mock-mls-v1",
+  "name": "FillMyMLS local mock listing form",
+  "description": "Maps FillMyMLS draft paths to data-fmm-path fields on /extension/mock-mls. Use matrix-template.json as a starting point for real Matrix selectors.",
+  "fields": [
+    { "draftPath": "address.street", "selector": "[data-fmm-path=\"address.street\"]" },
+    { "draftPath": "address.city", "selector": "[data-fmm-path=\"address.city\"]" },
+    { "draftPath": "address.state", "selector": "[data-fmm-path=\"address.state\"]" },
+    { "draftPath": "address.zip", "selector": "[data-fmm-path=\"address.zip\"]" },
+    { "draftPath": "property.beds", "selector": "[data-fmm-path=\"property.beds\"]" },
+    { "draftPath": "property.baths", "selector": "[data-fmm-path=\"property.baths\"]" },
+    { "draftPath": "property.livingAreaSqft", "selector": "[data-fmm-path=\"property.livingAreaSqft\"]" },
+    { "draftPath": "property.yearBuilt", "selector": "[data-fmm-path=\"property.yearBuilt\"]" },
+    { "draftPath": "property.levels", "selector": "[data-fmm-path=\"property.levels\"]" },
+    { "draftPath": "property.garageSpaces", "selector": "[data-fmm-path=\"property.garageSpaces\"]" },
+    { "draftPath": "remarks.publicRemarksSuggestion", "selector": "[data-fmm-path=\"remarks.publicRemarksSuggestion\"]" }
+  ]
+}

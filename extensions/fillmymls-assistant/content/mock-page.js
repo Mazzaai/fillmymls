@@ -2,6 +2,14 @@
   if (window.__fmmAssistantMounted) return;
   window.__fmmAssistantMounted = true;
 
+  var FMM = window.__FMM;
+  if (!FMM) {
+    console.error("[FillMyMLS] mapping-core.js must load before mock-page.js");
+    return;
+  }
+
+  var MAPPING_URL = chrome.runtime.getURL("mappings/mock-mls-v1.json");
+
   const STORAGE_BASE = "fmm_api_base";
   const STORAGE_TOKEN = "fmm_api_token";
 
@@ -21,13 +29,10 @@
     });
   }
 
-  function setField(path, value) {
-    const el = document.querySelector(`[data-fmm-path="${CSS.escape(path)}"]`);
-    if (!el) return;
-    const str = value === null || value === undefined ? "" : String(value);
-    el.value = str;
-    el.dispatchEvent(new Event("input", { bubbles: true }));
-    el.dispatchEvent(new Event("change", { bubbles: true }));
+  async function loadMapping() {
+    const res = await fetch(MAPPING_URL);
+    if (!res.ok) throw new Error("Failed to load mapping file");
+    return res.json();
   }
 
   async function apiFetch(path, opts) {
@@ -76,13 +81,13 @@
   );
 
   const title = document.createElement("div");
-  title.textContent = "FillMyMLS";
+  title.textContent = "FillMyMLS Assistant";
   title.style.fontWeight = "600";
   title.style.fontSize = "16px";
 
   const help = document.createElement("p");
   help.textContent =
-    "API base defaults to this site. Paste an API key from /settings/extension, then load your listings.";
+    "Uses mapping-driven fill (mock-mls-v1). Add API key from /settings/extension, pick a listing, then apply.";
   help.style.margin = "0";
   help.style.opacity = "0.85";
 
@@ -140,7 +145,7 @@
   loadBtn.style.cursor = "pointer";
 
   const applyBtn = document.createElement("button");
-  applyBtn.textContent = "Apply draft to form";
+  applyBtn.textContent = "Apply draft (mapping)";
   applyBtn.style.padding = "10px 14px";
   applyBtn.style.borderRadius = "999px";
   applyBtn.style.border = "none";
@@ -195,30 +200,19 @@
       status.textContent = "Pick a listing first.";
       return;
     }
-    status.textContent = "Loading draft…";
+    status.textContent = "Loading draft & mapping…";
     try {
-      const data = await apiFetch(`/api/extension/v1/listings/${id}/draft`);
+      const [mapping, data] = await Promise.all([loadMapping(), apiFetch(`/api/extension/v1/listings/${id}/draft`)]);
       const listing = data.listing;
       const draft = data.fieldDraft || data.mlsFieldDraft;
-
-      setField("address.street", listing.street);
-      setField("address.city", listing.city);
-      setField("address.state", listing.state);
-      setField("address.zip", listing.zip);
-
-      if (draft && draft.property) {
-        const p = draft.property;
-        setField("property.beds", p.beds);
-        setField("property.baths", p.baths);
-        setField("property.livingAreaSqft", p.livingAreaSqft);
-        setField("property.yearBuilt", p.yearBuilt);
-        setField("property.levels", p.levels);
-        setField("property.garageSpaces", p.garageSpaces);
+      const context = FMM.buildApplyContext(listing, draft);
+      const fields = mapping.fields || [];
+      const result = FMM.applyFieldMapping(fields, context);
+      const label = mapping.name || mapping.id || "mapping";
+      status.textContent = `${label}: filled ${result.filled}, skipped ${result.skipped}. Review before submitting anywhere.`;
+      if (result.missingSelectors.length) {
+        console.warn("[FillMyMLS] Missing selectors:", result.missingSelectors);
       }
-      const pub = draft && draft.remarks ? draft.remarks.publicRemarksSuggestion || "" : "";
-      setField("remarks.publicRemarksSuggestion", pub);
-
-      status.textContent = "Applied. Review fields before submitting anywhere.";
     } catch (e) {
       status.textContent = e.message || String(e);
     }
